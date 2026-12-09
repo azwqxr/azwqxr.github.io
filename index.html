@@ -1,335 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  
-  <meta property="og:title" content="azwqxr's hideout" />
-  <meta property="og:description" content="the website for all things azwqxr" />
-  <meta property="og:url" content="https://azwqxr.github.io" />
-  <meta property="og:image" content="https://azwqxr.github.io/images/screensaver.png" />
-  <meta name="theme-color" content="#00bb00" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>azwqxrs hideout</title>
-
-<style>
-:root{
-    --accent:#00aa00;
-    --bg:#c0c0c0;
-}
-
-*{
-    box-sizing:border-box;
-    font-family: "MS Sans Serif", Tahoma, sans-serif;
-}
-
-body{
-    margin:0;
-    background:var(--bg);
-    color:#000;
-}
-
-/* Top Bar */
-.topbar{
-    height:42px;
-    background:#808080;
-    border-bottom:2px solid #404040;
-    display:flex;
-    align-items:center;
-    padding:0 10px;
-    gap:10px;
-}
-
-.home-btn{
-    text-decoration:none;
-    color:white;
-    background:var(--accent);
-    padding:6px 14px;
-    border:2px outset #00cc00;
-    font-weight:bold;
-}
-
-.home-btn:hover{
-    filter:brightness(1.1);
-}
-
-.company-title{
-    color:white;
-    font-weight:bold;
-}
-
-/* Main Window */
-.window{
-    width:min(900px,95%);
-    margin:30px auto;
-    background:#c0c0c0;
-    border-top:2px solid white;
-    border-left:2px solid white;
-    border-right:2px solid #404040;
-    border-bottom:2px solid #404040;
-}
-
-.title-bar{
-    background:linear-gradient(
-        to right,
-        var(--accent),
-        #006600
-    );
-    color:white;
-    padding:4px 8px;
-    font-weight:bold;
-    display:flex;
-    justify-content:space-between;
-}
-
-.window-body{
-    padding:20px;
-}
-
-.hero{
-    text-align:center;
-}
-
-.hero h1{
-    margin-top:0;
-    color:var(--accent);
-}
-
-.hero p{
-    font-size:18px;
-}
-
-.button95{
-    background:#c0c0c0;
-    border-top:2px solid white;
-    border-left:2px solid white;
-    border-right:2px solid #404040;
-    border-bottom:2px solid #404040;
-    padding:8px 16px;
-    cursor:pointer;
-    font-weight:bold;
-}
-
-.button95:active{
-    border-top:2px solid #404040;
-    border-left:2px solid #404040;
-    border-right:2px solid white;
-    border-bottom:2px solid white;
-}
-
-/* Popup Windows */
-.popup{
-    position:fixed;
-    width:350px;
-    background:#c0c0c0;
-    border-top:2px solid white;
-    border-left:2px solid white;
-    border-right:2px solid #404040;
-    border-bottom:2px solid #404040;
-    display:none;
-    z-index:1000;
-}
-
-.popup-title{
-    background:linear-gradient(
-        to right,
-        var(--accent),
-        #006600
-    );
-    color:white;
-    padding:4px 8px;
-    display:flex;
-    justify-content:space-between;
-    font-weight:bold;
-}
-
-.close{
-    cursor:pointer;
-    padding:0 5px;
-}
-
-.popup-body{
-    padding:10px;
-}
-
-.embed-box{
-    background:white;
-    border:2px inset gray;
-    height:180px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    overflow:hidden;
-}
-
-.footer{
-    text-align:center;
-    margin:20px;
-    color:#444;
-}
-
-/* SCREENSAVER */
-#screensaver {
-  position: fixed;
-  inset: 0;
-  background: black;
-  display: none;
-  z-index: 9999;
-}
-
-#screensaver img {
-  position: absolute;
-  width: 150px;
-}
-</style>
+<meta property="og:title" content="azwqxr's hideout">
+<meta property="og:description" content="the website for all things azwqxr">
+<meta property="og:url" content="https://azwqxr.github.io">
+<meta property="og:image" content="https://azwqxr.github.io/images/screensaver.png">
+<meta name="theme-color" content="#3a8fd9">
+<link rel="stylesheet" href="https://unpkg.com/7.css">
+<link rel="stylesheet" href="https://unpkg.com/winbox@0.2.82/dist/css/winbox.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
-
 <body>
-
-<div class="topbar">
-    <div class="company-title">
-        azwqxr's hideout - the website for all things azwqxr
-    </div>
+<div id="page" hidden>
+<h2>welcome!</h2>
+<p>the website for all things azwqxr</p>
+<div id="launcher"></div>
 </div>
-
-<div class="window">
-    <div class="title-bar">
-        <span>site_pages.html</span>
-        <span>--  ■  X</span>
-    </div>
-
-<div style="margin-top:20px;">
-
-    <button class="button95"
-            onclick="location.href='batch.html'">
-        azwqxrOS addons
-    </button>
-
-    <button class="button95"
-            onclick="location.href='bots.html'">
-        Discord Bots
-    </button>
-
-    <button class="button95"
-            onclick="location.href='404.html'">
-         coming soon (az inc)
-    </button>
-    
-    
-            <button class="button95"
-            onclick="location.href='/tools/BLsuite.html'">
-         Build Logic Tools Suite
-    </button>
-    
-    
-    <button class="button95"
-            onclick="openPopup('services')">
-        placeholder
-    </button>
-
-    <button class="button95"
-            onclick="openPopup('news')">
-        placeholder2
-    </button>
-
-</div>
-
-<!-- Services Popup -->
-<div class="popup" id="services"
-     style="top:120px;left:100px;">
-    <div class="popup-title">
-        <span>placeholder</span>
-        <span class="close"
-              onclick="closePopup('services')">X</span>
-    </div>
-
-    <div class="popup-body">
-        <div class="embed-box">
-            placeholder for embed or something
-        </div>
-    </div>
-</div>
-
-<!-- News Popup -->
-<div class="popup" id="news"
-     style="top:180px;left:220px;">
-    <div class="popup-title">
-        <span>placeholder2</span>
-        <span class="close"
-              onclick="closePopup('news')">X</span>
-    </div>
-
-    <div class="popup-body">
-        <div class="embed-box">
-            Hello World!
-        </div>
-    </div>
-</div>
-
-<div class="footer">
-    azwqxr's hideout
-</div>
-
+<script src="https://unpkg.com/winbox@0.2.82/dist/winbox.bundle.min.js"></script>
+<script src="assets/js/site.js"></script>
 <script>
-function openPopup(id){
-    document.getElementById(id).style.display = "block";
-}
-
-function closePopup(id){
-    document.getElementById(id).style.display = "none";
-}
-</script>
-
-<script>
-  
-/* ================= SCREENSAVER ================= */
-
-let timer, active = false;
-const saver = document.getElementById("screensaver");
-const logo = document.getElementById("dvdLogo");
-
-let x = 100, y = 100, dx = 2, dy = 2;
-
-function resetTimer() {
-  clearTimeout(timer);
-  if (active) stopSaver();
-  timer = setTimeout(startSaver, 15000);
-}
-
-function startSaver() {
-  saver.style.display = "block";
-  document.body.style.overflow = "hidden";
-  active = true;
-  animate();
-}
-
-function stopSaver() {
-  saver.style.display = "none";
-  document.body.style.overflow = "";
-  active = false;
-}
-
-function animate() {
-  if (!active) return;
-
-  x += dx;
-  y += dy;
-
-  if (x < 0 || x + 150 > innerWidth) dx *= -1;
-  if (y < 0 || y + 150 > innerHeight) dy *= -1;
-
-  logo.style.left = x + "px";
-  logo.style.top = y + "px";
-
-  requestAnimationFrame(animate);
-}
-
-["mousemove", "keydown", "mousedown", "touchstart"].forEach(e => {
-  document.addEventListener(e, resetTimer);
+Hideout.page({
+  "title": "azwqxr's hideout",
+  "width": 560,
+  "status": "azwqxr's hideout - the website for all things azwqxr",
+  "home": false,
+  items: [
+    {
+      "id": "addons",
+      "title": "azwqxrOS addons",
+      "href": "batch.html"
+    },
+    {
+      "id": "bots",
+      "title": "Discord Bots",
+      "href": "bots.html"
+    },
+    {
+      "id": "soon",
+      "title": "coming soon (az inc)",
+      "href": "404.html"
+    },
+    {
+      "id": "blsuite",
+      "title": "Build Logic Tools Suite",
+      "href": "tools/BLsuite.html"
+    },
+    {
+      "id": "placeholder",
+      "title": "placeholder",
+      "width": 380,
+      "html": "<div class=\"hd-embed\">placeholder for embed or something</div>"
+    },
+    {
+      "id": "placeholder2",
+      "title": "placeholder2",
+      "width": 380,
+      "html": "<div class=\"hd-embed\">Hello World!</div>"
+    }
+  ],
+  screensaver: true
 });
-
-resetTimer();
 </script>
-
 </body>
 </html>

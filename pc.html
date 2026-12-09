@@ -1,155 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta property="og:title" content="azwqxrs hideout - pcs">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>azwqxrOSmachines</title>
+<meta property="og:title" content="azwqxrs hideout - pcs">
 <meta property="og:description" content="azwqxr approved pcs">
 <meta property="og:image" content="https://azwqxr.github.io/images/screensaver.png">
-  <meta name="theme-color" content="#28a745">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>azwqxrOSmachines</title>
-  <style>
-    :root {
-      --accent: #28a745;
-      --bg: #ffffff;
-      --text: #333;
-      --card: #f9f9f9;
-    }
-
-    [data-theme="dark"] {
-      --bg: #1e1e1e;
-      --text: #f5f5f5;
-      --card: #2c2c2c;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      transition: 0.3s ease;
-    }
-
-    header {
-      background: var(--accent);
-      color: white;
-      text-align: center;
-      padding: 2rem 1rem;
-    }
-
-    .theme-toggle {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      padding: 0.4rem 0.8rem;
-      background: white;
-      border: 2px solid var(--accent);
-      color: var(--accent);
-      font-weight: bold;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    section {
-      max-width: 800px;
-      margin: 2rem auto;
-      padding: 1rem;
-    }
-
-    .card {
-      background: var(--card);
-      padding: 1.5rem;
-      border-radius: 8px;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
-
-    a.download-btn {
-      display: inline-block;
-      margin-top: 0.8rem;
-      background: var(--accent);
-      color: white;
-      padding: 0.6rem 1.2rem;
-      border-radius: 4px;
-      text-decoration: none;
-    }
-
-    footer {
-      text-align: center;
-      padding: 1rem;
-      background: #f0f0f0;
-      margin-top: 2rem;
-      color: #333;
-    }
-
-    [data-theme="dark"] footer {
-      background: #111;
-      color: #ccc;
-    }
-  </style>
+<meta name="theme-color" content="#3a8fd9">
+<link rel="stylesheet" href="https://unpkg.com/7.css">
+<link rel="stylesheet" href="https://unpkg.com/winbox@0.2.82/dist/css/winbox.min.css">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body data-theme="light">
-  <button class="theme-toggle" onclick="toggleTheme()">ez to read mode</button>
-
-  <header>
-    <h1>azwqxrOS approved machines</h1>
-    <p>PC Build prefabs approved by az</p>
-  </header>
-
-  <section>
-    <div class="card">
-      <h3>Mid-Range AMD build</h3>
-      <p>for the mildly-experienced gamer or for the office worker, this PC is great!</p>
-      <a href="https://pcpartpicker.com/list/nCpkMC" target="_blank" style="padding: 10px 20px; background-color: green; color: white; text-decoration: none; border-radius: 5px;">
-    View PCPartPicker list
-</a>
-    </div>
-
-    <div class="card">
-      <h3>Coming Soon!</h3>
-      <p>
-"Coming soon"(KUM-ing SOON) means something will never be released or that it will be a very long time before it does. </p>
-      <a href="azwqxr.github.io/404.html" target="_blank" style="padding: 10px 20px; background-color: green; color: white; text-decoration: none; border-radius: 5px;">
-    View PCPartPicker list
-</a>
-    </div>
-
-    <div class="card">
-      <h3>Coming Soon!</h3>
-      <p>
-"Coming soon"(KUM-ing SOON) means something will never be released or that it will be a very long time before it does. </p>
-      <a href="azwqxr.github.io/404.html" target="_blank" style="padding: 10px 20px; background-color: green; color: white; text-decoration: none; border-radius: 5px;">
-    View PCPartPicker list
-</a>
-    </div>
-
-        <div class="card">
-      <h3>Coming Soon!</h3>
-      <p>
-"Coming soon"(KUM-ing SOON) means something will never be released or that it will be a very long time before it does. </p>
-      <a href="azwqxr.github.io/404.html" target="_blank" style="padding: 10px 20px; background-color: green; color: white; text-decoration: none; border-radius: 5px;">
-    View PCPartPicker list
-</a>
-        </div>
-  </section>
-
-  <footer>
-    azwqxrs hideout      
-      <a href="https://azwqxr.github.io/" target="_blank" style="padding: 10px 20px; background-color: green; color: white; text-decoration: none; border-radius: 5px;">
-    Home
-</a>
-  </footer>
-
-  <script>
-    function toggleTheme() {
-      const current = document.body.getAttribute("data-theme");
-      const newTheme = current === "dark" ? "light" : "dark";
-      document.body.setAttribute("data-theme", newTheme);
-      document.querySelector(".theme-toggle").textContent = newTheme === "dark" ? "let there be light" : "ez to read mode";
+<body>
+<div id="page" hidden>
+<p>PC Build prefabs approved by az</p>
+<div id="launcher"></div>
+</div>
+<script src="https://unpkg.com/winbox@0.2.82/dist/winbox.bundle.min.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+Hideout.page({
+  "title": "azwqxrOS approved machines",
+  "width": 560,
+  items: [
+    {
+      "id": "amd",
+      "title": "Mid-Range AMD build",
+      "summary": "great for gaming or office work",
+      "html": "<p>for the mildly-experienced gamer or for the office worker, this PC is great!</p>",
+      "actions": [
+        {
+          "label": "View PCPartPicker list",
+          "href": "https://pcpartpicker.com/list/nCpkMC",
+          "external": true,
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "soon1",
+      "title": "Coming Soon!",
+      "summary": "...",
+      "html": "<p>\"Coming soon\"(KUM-ing SOON) means something will never be released or that it will be a very long time before it does.</p>",
+      "actions": [
+        {
+          "label": "View PCPartPicker list",
+          "href": "/404.html",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "soon2",
+      "title": "Coming Soon!",
+      "summary": "...",
+      "html": "<p>\"Coming soon\"(KUM-ing SOON) means something will never be released or that it will be a very long time before it does.</p>",
+      "actions": [
+        {
+          "label": "View PCPartPicker list",
+          "href": "/404.html",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "soon3",
+      "title": "Coming Soon!",
+      "summary": "...",
+      "html": "<p>\"Coming soon\"(KUM-ing SOON) means something will never be released or that it will be a very long time before it does.</p>",
+      "actions": [
+        {
+          "label": "View PCPartPicker list",
+          "href": "/404.html",
+          "primary": true
+        }
+      ]
     }
-  </script>
-
-  <script src="https://azwqxrshideout.statuspage.io/embed/script.js"></script>
-  
+  ],
+  statuspage: true
+});
+</script>
 </body>
 </html>
