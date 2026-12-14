@@ -298,7 +298,7 @@
   }
 
   function startTyping() {
-    const text = "initialize/mainsite.html";
+    const text = "initializing games..";
     const cmd = loader.querySelector("#cmd");
     const response = loader.querySelector("#response");
 
