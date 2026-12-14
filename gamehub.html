@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>home | crappy flash games</title>
+<meta property="og:title" content="crappy flash games - hub">
+<meta property="og:description" content="azwqxr's website for all the crappy flash games he finds on the internet">
+<meta property="og:image" content="https://azwqxr.github.io/images/screensaver.png">
+<meta name="theme-color" content="#3a8fd9">
+<link rel="stylesheet" href="https://unpkg.com/7.css">
+<link rel="stylesheet" href="https://unpkg.com/winbox@0.2.82/dist/css/winbox.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="loader.js"></script>
+<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+</head>
+<body>
+<div id="page" hidden>
+<div class="hd-games">
+  <div class="hd-games-search">
+    <input type="text" id="searchInput" placeholder="Search games..." aria-label="Search games" autocomplete="off">
+  </div>
+  <fieldset>
+    <legend>Recently Played</legend>
+    <div id="recentContainer"></div>
+    <p id="noRecent">nothing yet - play something!</p>
+  </fieldset>
+  <div id="launcher"></div>
+  <p id="noGames" hidden>No games found.</p>
+</div>
+</div>
+<script src="https://unpkg.com/winbox@0.2.82/dist/winbox.bundle.min.js"></script>
+<script src="../assets/js/site.js"></script>
+<script>
+const { h } = Hideout;
+const GAMES = [
+  { id: "portal", title: "Portal - Flash Edition", summary: "play portal in flash!!!", swf: "media/swf/portal.swf", thumb: "media/images/portal_screenshot.png" },
+  { id: "mario", title: "Super Mario Flash 2", summary: "i hope nintendo doesnt sue me from this", swf: "media/swf/mario.swf", thumb: "media/images/mario_screenshot.gif" },
+  { id: "prison", title: "Henry Stickmin - Escaping the prison", summary: "ETP from the Henry Stickmin series", swf: "media/swf/prison.swf", thumb: "media/images/prison_screenshot.png" },
+  { id: "happywheels", title: "Happy Wheels", summary: "no explination needed", swf: "media/swf/happywheels.swf", thumb: "media/images/happy-wheels_screenshot.gif" },
+  { id: "bloxorz", title: "Bloxorz", summary: "dont fall into the void", swf: "media/swf/bloxors.swf", thumb: "media/images/bloxorz_screenshot.jpg" },
+];
+
+let openGames = 0;
+
+function playGame(game) {
+  return Hideout.openItem({
+    id: game.id, title: game.title, width: 820, height: 620,
+    mount(el) {
+      if (!window.RufflePlayer) { el.textContent = "The Flash player (Ruffle) could not be loaded."; return null; }
+      const player = window.RufflePlayer.newest().createPlayer();
+      el.append(player);
+      player.load(game.swf);
+      saveRecent(game.id);
+      renderRecent();
+      openGames++;
+      window.stopMusic && window.stopMusic();
+      return () => {
+        player.remove();
+        if (--openGames === 0) window.resumeMusic && window.resumeMusic();
+      };
+    },
+  });
+}
+
+/* recently played */
+function recent() { try { return JSON.parse(localStorage.getItem("recentGames")) || []; } catch { return []; } }
+function saveRecent(id) {
+  const list = recent().filter((g) => g.id !== id);
+  list.unshift({ id });
+  try { localStorage.setItem("recentGames", JSON.stringify(list.slice(0, 6))); } catch {}
+}
+function renderRecent() {
+  const root = document.getElementById("recentContainer");
+  const games = recent().map((r) => GAMES.find((g) => g.id === r.id)).filter(Boolean);
+  root.replaceChildren();
+  document.getElementById("noRecent").hidden = games.length > 0;
+  if (!games.length) return;
+  root.classList.add("compact");
+  Hideout.launcher(root, games.map((g) => ({ title: g.title, thumb: g.thumb, open: () => playGame(g) })));
+}
+
+Hideout.page({
+  title: "crappy flash games",
+  width: 900,
+  height: 600,
+  status: "azwqxr's website for all the crappy flash games he finds on the internet",
+  items: GAMES.map((g) => ({ ...g, open: () => playGame(g) })),
+  onready(rec, tiles) {
+    renderRecent();
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase();
+      let shown = 0;
+      tiles.forEach(({ item, tile }) => {
+        const hit = item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q);
+        tile.hidden = !hit; if (hit) shown++;
+      });
+      document.getElementById("noGames").hidden = shown > 0;
+    });
+  }
+});
+</script>
+</body>
+</html>
