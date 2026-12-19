@@ -1,41 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>¯\_(ツ)_/¯</title>
-<meta name="theme-color" content="#3a8fd9">
-<link rel="stylesheet" href="https://unpkg.com/7.css">
-<link rel="stylesheet" href="https://unpkg.com/winbox@0.2.82/dist/css/winbox.min.css">
-<link rel="stylesheet" href="/assets/css/site.css?v=4">
-<script>
-/* fail-safe: if the window system can't start, show the plain page instead of a blank one */
-window.__hdReveal=function(){var p=document.getElementById("page");if(!p||p.dataset.shown)return;p.dataset.shown="1";p.hidden=false;p.style.cssText="background:#fff;color:#000;margin:12px;padding:12px;font:14px/1.4 sans-serif";document.body.style.overflow="auto";var m=document.createElement("p");m.className="hd-failmsg";m.style.cssText="margin:12px;padding:8px;background:#fee;color:#900;font:bold 13px sans-serif;border:1px solid #c88";m.textContent="The window system failed to load, so this is the plain version of the page."+(window.__hdError?" ("+window.__hdError+")":(window.Hideout?"":" (hideout.js did not load)"));p.before(m);};
-setTimeout(window.__hdReveal,4000);
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#008b32">
+  <title>:( | 404 - azwqxr's hideout</title>
+  <link rel="stylesheet" href="https://unpkg.com/7.css">
+  <link rel="stylesheet" href="/assets/css/win7-aero.css">
+  <style>
+    html, body { min-height:100%; margin:0; }
+    body { background:#087b32 !important; color:white !important; overflow-x:hidden; }
+    #azwqxr-aero-nav { display:none; }
+    .bsod {
+      min-height:100vh; box-sizing:border-box; padding:clamp(28px,8vw,100px);
+      display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+      max-width:1100px; margin:auto; color:#fff;
+      font-family:"Segoe UI",Tahoma,sans-serif;
+      text-shadow:0 1px 1px rgba(0,0,0,.12);
+    }
+    .sad { font-size:clamp(68px,12vw,120px); line-height:1; font-weight:300; margin:0 0 30px; }
+    .bsod h1 { font-size:clamp(24px,4vw,38px); font-weight:400; line-height:1.35; margin:0 0 28px; }
+    .bsod p { font-size:17px; line-height:1.65; max-width:760px; margin:8px 0; }
+    .stop-code { margin-top:28px !important; font-size:14px !important; }
+    .home-button {
+      margin-top:34px; display:inline-block; color:#075a29 !important; text-decoration:none;
+      background:linear-gradient(#fff,#e0f3e5) !important; border:1px solid #d7f3de !important;
+      border-radius:3px; padding:10px 20px; font-size:15px; font-weight:600;
+      box-shadow:0 2px 8px rgba(0,0,0,.2), inset 0 1px white;
+    }
+    .home-button:hover { background:linear-gradient(#fff,#c8ebd1) !important; }
+    @media(max-width:520px){ .bsod{padding:28px 22px;} .bsod p{font-size:15px;} }
+  </style>
 </head>
 <body>
-<div id="page" hidden>
-<h2>404 error</h2>
-<p>uh oh</p>
-<div class="hd-actions">
-  <button type="button" class="default" id="home">Home</button>
-  <button type="button" id="status">Status Page</button>
-</div>
-</div>
-<script src="https://unpkg.com/winbox@0.2.82/dist/winbox.bundle.min.js"></script>
-<script src="/assets/js/hideout.js?v=4"></script>
-<script>
-Hideout.page({
-  title: "404 error",
-  width: 420,
-  status: "---404 error---",
-  home: false,
-  onready() {
-    document.getElementById("home").onclick = () => { location.href = "/"; };
-    document.getElementById("status").onclick = () => { location.href = "https://azwqxrshideout.statuspage.io/"; };
-  }
-});
-</script>
+  <main class="bsod">
+    <div class="sad">:(</div>
+    <h1>Your PC ran into a problem and needs to restart.</h1>
+    <p>We’re just collecting some error info, and then you can go back to the home page.</p>
+    <p><strong>404 — PAGE_NOT_FOUND</strong></p>
+    <p>The page you’re looking for might have been moved, renamed, or temporarily unavailable.</p>
+    <p class="stop-code">Stop code: <strong>AZWQXR_PAGE_NOT_FOUND</strong></p>
+    <a class="home-button" href="/">Return to home page</a>
+  </main>
 </body>
 </html>
