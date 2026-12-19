@@ -11,11 +11,11 @@
 <meta name="theme-color" content="#3a8fd9">
 <link rel="stylesheet" href="https://unpkg.com/7.css">
 <link rel="stylesheet" href="https://unpkg.com/winbox@0.2.82/dist/css/winbox.min.css">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 <meta http-equiv="refresh" content="3;url=https://discord.gg/Q9g32GgPAU">
 <script>
 /* fail-safe: if the window system can't start, show the plain page instead of a blank one */
-window.__hdReveal=function(){var p=document.getElementById("page");if(!p||p.dataset.shown)return;p.dataset.shown="1";p.hidden=false;p.style.cssText="background:#fff;color:#000;margin:12px;padding:12px;font:14px/1.4 sans-serif";document.body.style.overflow="auto";var m=document.createElement("p");m.className="hd-failmsg";m.style.cssText="margin:12px;padding:8px;background:#fee;color:#900;font:bold 13px sans-serif;border:1px solid #c88";m.textContent="The window system failed to load, so this is the plain version of the page."+(window.__hdError?" ("+window.__hdError+")":"");p.before(m);};
+window.__hdReveal=function(){var p=document.getElementById("page");if(!p||p.dataset.shown)return;p.dataset.shown="1";p.hidden=false;p.style.cssText="background:#fff;color:#000;margin:12px;padding:12px;font:14px/1.4 sans-serif";document.body.style.overflow="auto";var m=document.createElement("p");m.className="hd-failmsg";m.style.cssText="margin:12px;padding:8px;background:#fee;color:#900;font:bold 13px sans-serif;border:1px solid #c88";m.textContent="The window system failed to load, so this is the plain version of the page."+(window.__hdError?" ("+window.__hdError+")":(window.Hideout?"":" (hideout.js did not load)"));p.before(m);};
 setTimeout(window.__hdReveal,4000);
 </script>
 </head>
@@ -26,7 +26,7 @@ setTimeout(window.__hdReveal,4000);
 <p><a href="https://discord.gg/Q9g32GgPAU">Click here</a> if nothing happens.</p>
 </div>
 <script src="https://unpkg.com/winbox@0.2.82/dist/winbox.bundle.min.js"></script>
-<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/hideout.js?v=4"></script>
 <script>
 setTimeout(() => { window.location.href = "https://discord.gg/Q9g32GgPAU"; }, 500);
 Hideout.page({ title: "redirecting", width: 380, status: "azwqxr's hideout discord", home: false });
