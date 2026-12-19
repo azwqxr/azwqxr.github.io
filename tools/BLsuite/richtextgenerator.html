@@ -2,21 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Build Logic RichText Generator with the complete BuilderIcons catalogue.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>build logic richtext generator</title>
+<meta name="theme-color" content="#3a8fd9">
+<link rel="stylesheet" href="https://unpkg.com/7.css">
+<link rel="stylesheet" href="https://unpkg.com/winbox@0.2.82/dist/css/winbox.min.css">
+<link rel="stylesheet" href="../../assets/css/site.css?v=3">
+<meta name="description" content="Build Logic RichText Generator with the complete BuilderIcons catalogue.">
 <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
 <style>
-:root {
-    color-scheme: dark;
-    --background: #0b0b0b;
-    --panel: #151515;
-    --field: #101010;
-    --border: #303030;
-    --text: #eeeeee;
-    --muted: #999999;
-    --accent: #ffa200;
-}
 @font-face {
     font-family: "BuilderIconsRegular";
     src: url("https://raw.githubusercontent.com/MaximumADHD/Roblox-Client-Tracker/refs/heads/roblox/LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/Font/BuilderIcons-Regular.ttf") format("truetype");
@@ -27,67 +21,54 @@
     src: url("https://raw.githubusercontent.com/MaximumADHD/Roblox-Client-Tracker/refs/heads/roblox/LuaPackages/Packages/_Index/BuilderIcons/BuilderIcons/Font/BuilderIcons-Filled.ttf") format("truetype");
     font-display: block;
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--background); color: var(--text); font-family: Arial, Helvetica, sans-serif; }
-.container { width: min(1000px, 100%); margin: 0 auto; padding: 28px 20px 48px; }
-h1 { text-align: center; font-size: clamp(23px, 4vw, 30px); margin: 10px 0 8px; }
-h2 { font-size: 16px; margin: 0 0 12px; }
-.section { margin-top: 20px; }
-.toolbar, .builder-icons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; background: var(--panel); border: 1px solid #242424; border-radius: 8px; }
-.color { width: 25px; height: 25px; padding: 0; border: 1px solid #555; border-radius: 5px; cursor: pointer; transition: transform .12s, border-color .12s; }
-.color:hover { transform: scale(1.12); border-color: white; }
-.color:focus-visible, .btn:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.btn { padding: 8px 11px; background: #222; color: white; border: 1px solid #393939; border-radius: 6px; cursor: pointer; font-size: 13px; }
-.btn:hover { background: #333; }
-.btn.primary { background: #8b5700; border-color: #c78313; }
-.btn.primary:hover { background: #a36a00; }
-label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 600; }
-textarea, select, input[type="text"] { width: 100%; padding: 11px; background: var(--field); color: white; border: 1px solid var(--border); border-radius: 6px; font: 14px Arial, sans-serif; }
-textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
-select { cursor: pointer; }
-.hint { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 7px; }
-.builder-icons .search { flex: 2 1 220px; min-width: 0; }
-.builder-icons .icon-picker { flex: 1 1 220px; min-width: 0; }
-.checkbox-label { display: flex; align-items: center; gap: 7px; margin: 0; white-space: nowrap; }
-.checkbox-label input { accent-color: var(--accent); }
-.preview { min-height: 75px; overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.7; font-size: 18px; }
-.box { padding: 14px; background: var(--field); border: 1px solid var(--border); border-radius: 6px; }
-.output { min-height: 95px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: Consolas, "Courier New", monospace; font-size: 13px; line-height: 1.6; user-select: text; }
-.row-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
-.status { min-height: 18px; color: var(--muted); font-size: 12px; margin-top: 8px; }
-.catalog-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:10px 0; }
-.catalog-head .count { color:var(--muted); font-size:12px; margin-right:auto; }
-.variant-toggle { display:flex; gap:4px; padding:3px; border:1px solid var(--border); border-radius:7px; background:var(--field); }
-.variant-toggle button { color:var(--muted); background:transparent; border:0; border-radius:5px; padding:7px 10px; cursor:pointer; }
-.variant-toggle button.active { color:#111; background:var(--accent); }
-.icon-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:8px; max-height:390px; overflow:auto; padding:2px; }
-.icon-card { min-width:0; border:1px solid var(--border); background:var(--field); border-radius:7px; padding:10px; cursor:pointer; text-align:left; color:var(--text); }
-.icon-card:hover, .icon-card.selected { border-color:var(--accent); background:#211a0e; }
-.icon-card .name { font:12px Consolas,monospace; overflow-wrap:anywhere; margin-bottom:8px; }
-.icon-card .glyph {
-    display:flex; align-items:center; justify-content:center;
-    color:var(--accent); font-size:34px; min-height:54px;
-    font-family:"BuilderIconsRegular", sans-serif;
-    font-variant-ligatures:common-ligatures;
-    font-feature-settings:"liga" 1;
-    line-height:1.2; overflow:hidden;
-}
-.icon-card .glyph.filled {
-    font-family:"BuilderIconsFilled", "BuilderIconsRegular", sans-serif;
-}
-.icon-card .glyph .fallback-name { font:11px Consolas,monospace; color:var(--muted); }
-
-.icon-card .variants { color:var(--muted); font-size:10px; margin-top:5px; }
-.catalog-status { color:var(--muted); font-size:12px; padding:12px 2px; line-height:1.5; }
-hr { border:0; border-top:1px solid var(--border); margin:12px 0; }
-@media (max-width: 520px) { .container { padding:18px 12px 32px; } .toolbar { gap:7px; } .btn { padding:8px; } .icon-grid { grid-template-columns:repeat(auto-fill,minmax(125px,1fr)); } }
+.rt h2 { font-size: 13px; margin: 0 0 8px; }
+.rt .section { margin-top: 14px; }
+.rt .toolbar, .rt .builder-icons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px; background: #f4f6f9; border: 1px solid #b9c3d0; }
+.rt .color { all: unset; box-sizing: border-box; width: 24px; height: 24px; border: 1px solid #555; border-radius: 3px; cursor: pointer; }
+.rt .color:hover { outline: 2px solid #3399ff; }
+.rt .color::before, .rt .color::after { content: none !important; }
+.rt .btn { min-width: 0; }
+.rt label { display: block; margin-bottom: 4px; font-weight: 600; }
+.rt textarea, .rt select, .rt input[type="text"] { width: 100%; box-sizing: border-box; }
+.rt textarea { min-height: 100px; resize: vertical; }
+.rt .hint { margin: 6px 0 0; color: #555; font-size: 11px; }
+.rt .builder-icons .search { flex: 2 1 200px; min-width: 0; }
+.rt .builder-icons .icon-picker { flex: 1 1 200px; min-width: 0; }
+.rt .builder-icons select { width: auto; flex: 1 1 150px; }
+.rt .checkbox-label { display: flex; align-items: center; gap: 6px; margin: 0; white-space: nowrap; font-weight: 400; }
+.rt .box { padding: 10px; border: 1px solid #8e8f8f; box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .25); }
+.rt .preview { min-height: 70px; overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.6; font-size: 16px; background: #101010; color: #fff; }
+.rt .output { min-height: 90px; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.5 Consolas, "Courier New", monospace; background: #fff; user-select: text; }
+.rt .row-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.rt .status, .rt .catalog-status, .rt .count { color: #555; font-size: 11px; }
+.rt .status { min-height: 16px; margin-top: 6px; }
+.rt .catalog-status { padding: 8px 0; }
+.rt .catalog-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.rt .catalog-head .count { margin-right: auto; }
+.rt .variant-toggle { display: flex; gap: 4px; }
+.rt .variant-toggle button { min-width: 0; }
+.rt .variant-toggle button.active { box-shadow: inset 0 0 0 2px #3399ff; }
+.rt .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; max-height: 300px; overflow: auto; padding: 2px; }
+.rt .icon-card { all: unset; display: block; box-sizing: border-box; min-width: 0; padding: 8px; border: 1px solid #aab4c2; border-radius: 4px; background: #fff; cursor: pointer; color: #000; }
+.rt .icon-card::before, .rt .icon-card::after { content: none !important; }
+.rt .icon-card:hover, .rt .icon-card.selected { border-color: #3399ff; background: #e6f2ff; }
+.rt .icon-card .name { font: 11px Consolas, monospace; overflow-wrap: anywhere; margin-bottom: 6px; }
+.rt .icon-card .glyph { display: flex; align-items: center; justify-content: center; min-height: 52px; overflow: hidden; line-height: 1.2; color: #1c5fb4; font-size: 32px; font-family: "BuilderIconsRegular", sans-serif; font-variant-ligatures: common-ligatures; font-feature-settings: "liga" 1; }
+.rt .icon-card .glyph.filled { font-family: "BuilderIconsFilled", "BuilderIconsRegular", sans-serif; }
+.rt .icon-card .glyph .fallback-name { font: 11px Consolas, monospace; color: #666; }
+.rt .icon-card .variants { color: #666; font-size: 10px; margin-top: 4px; }
+.rt hr { border: 0; border-top: 1px solid #c9d3df; margin: 10px 0; }
 </style>
+<script>
+/* fail-safe: if the window system can't start, show the plain page instead of a blank one */
+window.__hdReveal=function(){var p=document.getElementById("page");if(!p||p.dataset.shown)return;p.dataset.shown="1";p.hidden=false;p.style.cssText="background:#fff;color:#000;margin:12px;padding:12px;font:14px/1.4 sans-serif";document.body.style.overflow="auto";var m=document.createElement("p");m.className="hd-failmsg";m.style.cssText="margin:12px;padding:8px;background:#fee;color:#900;font:bold 13px sans-serif;border:1px solid #c88";m.textContent="The window system failed to load, so this is the plain version of the page."+(window.__hdError?" ("+window.__hdError+")":"");p.before(m);};
+setTimeout(window.__hdReveal,4000);
+</script>
 </head>
 <body>
-<main class="container">
-    <h1>build logic richtext generator</h1>
-    <h1 style="font-size:17px;margin-top:0">--- V2 ---</h1>
-    <p class="hint">azwqxr incorporated!</p>
+<div id="page" hidden>
+<div class="rt">
+        <p class="hint">azwqxr incorporated!</p>
 
     <section class="section">
         <h2>Formatting</h2>
@@ -178,8 +159,18 @@ hr { border:0; border-top:1px solid var(--border); margin:12px 0; }
         <div class="row-actions"><button class="btn" id="copyOutput">Copy RichText</button></div>
         <div class="status" id="status" role="status" aria-live="polite"></div>
     </section>
-</main>
-
+</div>
+</div>
+<script src="https://unpkg.com/winbox@0.2.82/dist/winbox.bundle.min.js"></script>
+<script src="../../assets/js/site.js?v=3"></script>
+<script>
+Hideout.page({
+  title: "build logic richtext generator - V2",
+  width: 980,
+  height: 9999,
+  status: "azwqxr incorporated!"
+});
+</script>
 <script>
 "use strict";
 
@@ -513,7 +504,8 @@ function insertBuilderIcon() {
 document.querySelectorAll("[data-code]").forEach(button => button.addEventListener("click",() => insertAtCursor(button.dataset.code)));
 fontSelect.addEventListener("change",update);
 input.addEventListener("input",update);
-iconSearch.addEventListener("input",renderIconCatalogue);\niconFilled.addEventListener("change",renderIconCatalogue);
+iconSearch.addEventListener("input",renderIconCatalogue);
+iconFilled.addEventListener("change",renderIconCatalogue);
 categorySelect.addEventListener("change",renderIconCatalogue);
 iconSelect.addEventListener("change",() => selectIcon(iconSelect.value));
 insertIconButton.addEventListener("click",insertBuilderIcon);

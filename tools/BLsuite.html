@@ -1,144 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta property="og:title" content="azwqxrs hideout - BL Tools Suite">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BL Tools Suite</title>
+<meta property="og:title" content="azwqxrs hideout - BL Tools Suite">
 <meta property="og:description" content="build logic tools suite">
 <meta property="og:image" content="https://azwqxr.github.io/images/screensaver.png">
-    <meta name="theme-color" content="#28a745">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>BL Tools Suite</title>
-  <style>
-    :root {
-      --accent: #28a745;
-      --bg: #ffffff;
-      --text: #333;
-      --card: #f9f9f9;
-    }
-
-    [data-theme="dark"] {
-      --bg: #1e1e1e;
-      --text: #f5f5f5;
-      --card: #2c2c2c;
-    }
-
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      transition: 0.3s ease;
-    }
-
-    header {
-      background: var(--accent);
-      color: white;
-      text-align: center;
-      padding: 2rem 1rem;
-    }
-
-    .theme-toggle {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      padding: 0.4rem 0.8rem;
-      background: white;
-      border: 2px solid var(--accent);
-      color: var(--accent);
-      font-weight: bold;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    section {
-      max-width: 800px;
-      margin: 2rem auto;
-      padding: 1rem;
-    }
-
-    .card {
-      background: var(--card);
-      padding: 1.5rem;
-      border-radius: 8px;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
-
-    a.download-btn {
-      display: inline-block;
-      margin-top: 0.8rem;
-      background: var(--accent);
-      color: white;
-      padding: 0.6rem 1.2rem;
-      border-radius: 4px;
-      text-decoration: none;
-    }
-
-    footer {
-      text-align: center;
-      padding: 1rem;
-      background: #f0f0f0;
-      margin-top: 2rem;
-      color: #333;
-    }
-
-    [data-theme="dark"] footer {
-      background: #111;
-      color: #ccc;
-    }
-  </style>
+<meta name="theme-color" content="#3a8fd9">
+<link rel="stylesheet" href="https://unpkg.com/7.css">
+<link rel="stylesheet" href="https://unpkg.com/winbox@0.2.82/dist/css/winbox.min.css">
+<link rel="stylesheet" href="../assets/css/site.css?v=3">
+<script>
+/* fail-safe: if the window system can't start, show the plain page instead of a blank one */
+window.__hdReveal=function(){var p=document.getElementById("page");if(!p||p.dataset.shown)return;p.dataset.shown="1";p.hidden=false;p.style.cssText="background:#fff;color:#000;margin:12px;padding:12px;font:14px/1.4 sans-serif";document.body.style.overflow="auto";var m=document.createElement("p");m.className="hd-failmsg";m.style.cssText="margin:12px;padding:8px;background:#fee;color:#900;font:bold 13px sans-serif;border:1px solid #c88";m.textContent="The window system failed to load, so this is the plain version of the page."+(window.__hdError?" ("+window.__hdError+")":"");p.before(m);};
+setTimeout(window.__hdReveal,4000);
+</script>
 </head>
-<body data-theme="light">
-  <button class="theme-toggle" onclick="toggleTheme()">ez to read mode</button>
-
-  <header>
-    <h1>BL tools suite</h1>
-    <p>idk anything funny to put here</p>
-  </header>
-
-  <section>
-    <div class="card">
-      <h3>Richtext Generator</h3>
-      <p>works with minecraft too</p>
-<a href="https://azwqxr.github.io/tools/BLsuite/richtextgenerator.html" target="_blank" style="padding: 10px 20px; background-color: green; color: white; text-decoration: none; border-radius: 5px;">
-    Go
-</a>
-
-    </div>
-      
-     <div class="card">
-      <h3>Sound ID Decoder</h3>
-      <p>for when you need that one song but only have the id</p>
-<a href="https://azwqxr.github.io/tools/BLsuite/decoder" target="_blank" style="padding: 10px 20px; background-color: green; color: white; text-decoration: none; border-radius: 5px;">
-    Go
-</a>
-      </div>
-
-         <div class="card">
-      <h3>Savestring editor</h3>
-      <p>coming soon</p>
-<a href="https://azwqxr.github.io/404" target="_blank" style="padding: 10px 20px; background-color: green; color: white; text-decoration: none; border-radius: 5px;">
-    Go
-</a>
-      </div>
-  </section>
-
-  <footer>
-    azwqxrs hideout <a href="https://azwqxr.github.io/" target="_blank" style="padding: 10px 20px; background-color: green; color: white; text-decoration: none; border-radius: 5px;">
-    Go home
-</a>
-  </footer>
-
-  <script>
-    function toggleTheme() {
-      const current = document.body.getAttribute("data-theme");
-      const newTheme = current === "dark" ? "light" : "dark";
-      document.body.setAttribute("data-theme", newTheme);
-      document.querySelector(".theme-toggle").textContent = newTheme === "dark" ? "let there be light" : "ez to read mode";
+<body>
+<div id="page" hidden>
+<p>idk anything funny to put here</p>
+<div id="launcher"></div>
+</div>
+<script src="https://unpkg.com/winbox@0.2.82/dist/winbox.bundle.min.js"></script>
+<script src="../assets/js/site.js?v=3"></script>
+<script>
+Hideout.page({
+  "title": "BL tools suite",
+  "width": 560,
+  items: [
+    {
+      "id": "richtext",
+      "title": "Richtext Generator",
+      "summary": "works with minecraft too",
+      "html": "<p>works with minecraft too</p>",
+      "actions": [
+        {
+          "label": "Go",
+          "href": "BLsuite/richtextgenerator.html",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "decoder",
+      "title": "Sound ID Decoder",
+      "summary": "find a song from its id",
+      "html": "<p>for when you need that one song but only have the id</p>",
+      "actions": [
+        {
+          "label": "Go",
+          "href": "BLsuite/decoder.html",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "id": "savestring",
+      "title": "Savestring editor",
+      "summary": "coming soon",
+      "html": "<p>coming soon</p>",
+      "actions": [
+        {
+          "label": "Go",
+          "href": "/404.html",
+          "primary": true
+        }
+      ]
     }
-  </script>
-
-<script src="https://azwqxrshideout.statuspage.io/embed/script.js"></script>
-  
+  ],
+  statuspage: true
+});
+</script>
 </body>
 </html>

@@ -1,153 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta property="og:title" content="crappy flash games - hub">
-<meta property="og:description" content="azwqxr's website for all the crappy flash games he finds on the internet">
-<meta property="og:image" content="https://azwqxr.github.io/images/screensaver.png">
-    <meta name="theme-color" content="#28a745">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>home | crappy flash games</title>
-
-<!-- Loader script -->
+<meta property="og:title" content="crappy flash games - hub">
+<meta property="og:description" content="azwqxr's website for all the crappy flash games he finds on the internet">
+<meta property="og:image" content="https://azwqxr.github.io/images/screensaver.png">
+<meta name="theme-color" content="#3a8fd9">
+<link rel="stylesheet" href="https://unpkg.com/7.css">
+<link rel="stylesheet" href="https://unpkg.com/winbox@0.2.82/dist/css/winbox.min.css">
+<link rel="stylesheet" href="../assets/css/site.css?v=3">
 <script src="loader.js"></script>
-
-<!-- Ruffle -->
 <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
-
-<link rel="stylesheet" href="./styles.css?v=1">
+<script>
+/* fail-safe: if the window system can't start, show the plain page instead of a blank one */
+window.__hdReveal=function(){var p=document.getElementById("page");if(!p||p.dataset.shown)return;p.dataset.shown="1";p.hidden=false;p.style.cssText="background:#fff;color:#000;margin:12px;padding:12px;font:14px/1.4 sans-serif";document.body.style.overflow="auto";var m=document.createElement("p");m.className="hd-failmsg";m.style.cssText="margin:12px;padding:8px;background:#fee;color:#900;font:bold 13px sans-serif;border:1px solid #c88";m.textContent="The window system failed to load, so this is the plain version of the page."+(window.__hdError?" ("+window.__hdError+")":"");p.before(m);};
+setTimeout(window.__hdReveal,4000);
+</script>
 </head>
 <body>
-
-<div class="header">crappy flash games</div>
-
-<!-- Search -->
-<div class="search-bar">
-  <input type="text" id="searchInput" placeholder="Search games..." oninput="filterCards()">
+<div id="page" hidden>
+<div class="hd-games">
+  <div class="hd-games-search">
+    <input type="text" id="searchInput" placeholder="Search games..." aria-label="Search games" autocomplete="off">
+  </div>
+  <fieldset>
+    <legend>Recently Played</legend>
+    <div id="recentContainer"></div>
+    <p id="noRecent">nothing yet - play something!</p>
+  </fieldset>
+  <div id="launcher"></div>
+  <p id="noGames" hidden>No games found.</p>
 </div>
-
-<!-- Recently Played -->
-<div class="recently">
-  <h2>Recently Played</h2>
-  <div id="recentContainer" class="recent-container"></div>
 </div>
-
-<div class="container" id="gameContainer">
-
-  <div class="card" data-id="portal" data-title="Portal - Flash Edition" data-subtitle="play portal but in flash" onclick="loadFlash('media/swf/portal.swf','portal','Portal','media/images/portal_screenshot.png')">
-    <img src="media/images/portal_screenshot.png" alt="Game 1">
-    <div class="card-title">Portal - Flash Edition</div>
-    <div class="card-subtitle">play portal in flash!!!</div>
-  </div>
-
-  <div class="card" data-id="mario" data-title="Super Mario Flash 2" data-subtitle="i hope nintendo wont sue me for this" onclick="loadFlash('media/swf/mario.swf','mario','Mario','media/images/mario_screenshot.gif')">
-    <img src="media/images/mario_screenshot.png" alt="Game 2">
-    <div class="card-title">Super Mario Flash 2</div>
-    <div class="card-subtitle">i hope nintendo doesnt sue me from this</div>
-  </div>
-
-  <div class="card" data-id="prison" data-title="Escaping The Prison" data-subtitle="ETP from the Henry Stickmin series" onclick="loadFlash('media/swf/prison.swf','prison','Escaping The Prison','media/images/prison_screenshot.png')">
-    <img src="media/images/prison_screenshot.png" alt="Game 3">
-    <div class="card-title">Henry Stickmin - Escaping the prison</div>
-    <div class="card-subtitle">ETP from the Henry Stickmin series</div>
-  </div>
-
-    <div class="card" data-id="happywheels" data-title="Happy Wheels" data-subtitle="no explination needed" onclick="loadFlash('media/swf/happywheels.swf','happywheels','HappyWheels','media/images/happy-wheels_screenshot.gif')">
-    <img src="media/images/happy-wheels_screenshot.png" alt="happywheels">
-    <div class="card-title">Happy Wheels</div>
-    <div class="card-subtitle">no explination needed</div>
-  </div>
-
-  <div class="card" data-id="bloxorz" data-title="Bloxorz" data-subtitle="dont fall into the void" onclick="loadFlash('media/swf/bloxors.swf','bloxorz','Bloxorz','media/images/bloxorz_screenshot.jpg')">
-    <img src="media/images/prison_screenshot.png" alt="Game 3">
-    <div class="card-title">Bloxorz</div>
-    <div class="card-subtitle">dont fall into the void</div>
-  </div>
-  
-</div>
-
-<div class="player-container" id="playerContainer">
-  <div class="player-box" id="player"></div>
-  <button class="close-btn" id="closeBtn" onclick="closePlayer()">Close</button>
-</div>
-
+<script src="https://unpkg.com/winbox@0.2.82/dist/winbox.bundle.min.js"></script>
+<script src="../assets/js/site.js?v=3"></script>
 <script>
-let player;
+const { h } = Hideout;
+const GAMES = [
+  { id: "portal", title: "Portal - Flash Edition", summary: "play portal in flash!!!", swf: "media/swf/portal.swf", thumb: "media/images/portal_screenshot.png" },
+  { id: "mario", title: "Super Mario Flash 2", summary: "i hope nintendo doesnt sue me from this", swf: "media/swf/mario.swf", thumb: "media/images/mario_screenshot.gif" },
+  { id: "prison", title: "Henry Stickmin - Escaping the prison", summary: "ETP from the Henry Stickmin series", swf: "media/swf/prison.swf", thumb: "media/images/prison_screenshot.png" },
+  { id: "happywheels", title: "Happy Wheels", summary: "no explination needed", swf: "media/swf/happywheels.swf", thumb: "media/images/happy-wheels_screenshot.gif" },
+  { id: "bloxorz", title: "Bloxorz", summary: "dont fall into the void", swf: "media/swf/bloxors.swf", thumb: "media/images/bloxorz_screenshot.jpg" },
+];
 
-function loadFlash(file, id, title, thumb) {
-  const container = document.getElementById("playerContainer");
-  const playerDiv = document.getElementById("player");
-  const closeBtn = document.getElementById("closeBtn");
+let openGames = 0;
 
-  playerDiv.innerHTML = "";
-
-  const ruffle = window.RufflePlayer.newest();
-  player = ruffle.createPlayer();
-  player.style.width = "100%";
-  player.style.height = "100%";
-
-  playerDiv.appendChild(player);
-  player.load(file);
-
-  container.style.display = "flex";
-  closeBtn.style.display = "block";
-
-  saveRecent(id, title, thumb);
-  renderRecent();
-  stopMusic();   // pause when game opens
-}
-
-function closePlayer() {
-  document.getElementById("playerContainer").style.display = "none";
-  document.getElementById("player").innerHTML = "";
-  document.getElementById("closeBtn").style.display = "none";
-  resumeMusic(); // resume when game closes
-}
-
-// SEARCH FILTER
-function filterCards() {
-  const input = document.getElementById("searchInput").value.toLowerCase();
-  const cards = document.querySelectorAll(".card");
-
-  cards.forEach(card => {
-    const title = card.getAttribute("data-title").toLowerCase();
-    const subtitle = card.getAttribute("data-subtitle").toLowerCase();
-
-    card.style.display = (title.includes(input) || subtitle.includes(input)) ? "block" : "none";
+function playGame(game) {
+  return Hideout.openItem({
+    id: game.id, title: game.title, width: 820, height: 620,
+    mount(el) {
+      if (!window.RufflePlayer) { el.textContent = "The Flash player (Ruffle) could not be loaded."; return null; }
+      const player = window.RufflePlayer.newest().createPlayer();
+      el.append(player);
+      player.load(game.swf);
+      saveRecent(game.id);
+      renderRecent();
+      openGames++;
+      window.stopMusic && window.stopMusic();
+      return () => {
+        player.remove();
+        if (--openGames === 0) window.resumeMusic && window.resumeMusic();
+      };
+    },
   });
 }
 
-// RECENTLY PLAYED
-function saveRecent(id, title, thumb) {
-  let recent = JSON.parse(localStorage.getItem("recentGames")) || [];
-  recent = recent.filter(g => g.id !== id);
-  recent.unshift({ id, title, thumb });
-  if (recent.length > 6) recent.pop();
-  localStorage.setItem("recentGames", JSON.stringify(recent));
+/* recently played */
+function recent() { try { return JSON.parse(localStorage.getItem("recentGames")) || []; } catch { return []; } }
+function saveRecent(id) {
+  const list = recent().filter((g) => g.id !== id);
+  list.unshift({ id });
+  try { localStorage.setItem("recentGames", JSON.stringify(list.slice(0, 6))); } catch {}
 }
-
 function renderRecent() {
-  const container = document.getElementById("recentContainer");
-  container.innerHTML = "";
-
-  const recent = JSON.parse(localStorage.getItem("recentGames")) || [];
-
-  recent.forEach(game => {
-    const div = document.createElement("div");
-    div.className = "recent-card";
-    div.onclick = () => loadFlash(`flash/${game.id}.swf`, game.id, game.title, game.thumb);
-
-    div.innerHTML = `
-      <img src="${game.thumb}" />
-      <span>${game.title}</span>
-    `;
-
-    container.appendChild(div);
-  });
+  const root = document.getElementById("recentContainer");
+  const games = recent().map((r) => GAMES.find((g) => g.id === r.id)).filter(Boolean);
+  root.replaceChildren();
+  document.getElementById("noRecent").hidden = games.length > 0;
+  if (!games.length) return;
+  root.classList.add("compact");
+  Hideout.launcher(root, games.map((g) => ({ title: g.title, thumb: g.thumb, open: () => playGame(g) })));
 }
 
-renderRecent();
+Hideout.page({
+  title: "crappy flash games",
+  width: 900,
+  height: 600,
+  status: "azwqxr's website for all the crappy flash games he finds on the internet",
+  items: GAMES.map((g) => ({ ...g, open: () => playGame(g) })),
+  onready(rec, tiles) {
+    renderRecent();
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase();
+      let shown = 0;
+      tiles.forEach(({ item, tile }) => {
+        const hit = item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q);
+        tile.hidden = !hit; if (hit) shown++;
+      });
+      document.getElementById("noGames").hidden = shown > 0;
+    });
+  }
+});
 </script>
-
 </body>
 </html>

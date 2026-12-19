@@ -1,92 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta property="og:title" content="azwqxrs hideout - roblox soundID decoder">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sound ID Decoder</title>
+<meta property="og:title" content="azwqxrs hideout - roblox soundID decoder">
 <meta property="og:description" content="idk what to put here">
 <meta property="og:image" content="https://azwqxr.github.io/images/screensaver.png">
-    <meta name="theme-color" content="#28a745">
-  <meta charset="UTF-8">
-  <title>Sound ID Decoder</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      background-color: #f4f4f4;
-    }
-
-    .container {
-      text-align: center;
-      background: white;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-
-    input {
-      width: 300px;
-      padding: 10px;
-      font-size: 16px;
-      margin-bottom: 20px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-    }
-
-    .buttons {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    button {
-      flex: 1;
-      padding: 12px;
-      font-size: 16px;
-      border: none;
-      border-radius: 5px;
-      background-color: green;
-      color: white;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background-color: darkgreen;
-    }
-  </style>
+<meta name="theme-color" content="#3a8fd9">
+<link rel="stylesheet" href="https://unpkg.com/7.css">
+<link rel="stylesheet" href="https://unpkg.com/winbox@0.2.82/dist/css/winbox.min.css">
+<link rel="stylesheet" href="../../assets/css/site.css?v=3">
+<script>
+/* fail-safe: if the window system can't start, show the plain page instead of a blank one */
+window.__hdReveal=function(){var p=document.getElementById("page");if(!p||p.dataset.shown)return;p.dataset.shown="1";p.hidden=false;p.style.cssText="background:#fff;color:#000;margin:12px;padding:12px;font:14px/1.4 sans-serif";document.body.style.overflow="auto";var m=document.createElement("p");m.className="hd-failmsg";m.style.cssText="margin:12px;padding:8px;background:#fee;color:#900;font:bold 13px sans-serif;border:1px solid #c88";m.textContent="The window system failed to load, so this is the plain version of the page."+(window.__hdError?" ("+window.__hdError+")":"");p.before(m);};
+setTimeout(window.__hdReveal,4000);
+</script>
 </head>
 <body>
-
-<div class="container">
-  <h2>Sound ID Decoder</h2>
-  <input type="text" id="inputText" placeholder="input sound id then click decode">
-
-  <div class="buttons">
-    <button onclick="goBack()">Return to BL tools suite</button>
-    <button onclick="decode()">Decode</button>
-  </div>
+<div id="page" hidden>
+<div class="field-row-stacked">
+  <label for="inputText">Sound ID</label>
+  <input type="text" id="inputText" placeholder="input sound id then click decode" autocomplete="off">
 </div>
-
+<div class="hd-actions">
+  <button type="button" id="back">Return to BL tools suite</button>
+  <button type="button" class="default" id="decode">Decode</button>
+</div>
+</div>
+<script src="https://unpkg.com/winbox@0.2.82/dist/winbox.bundle.min.js"></script>
+<script src="../../assets/js/site.js?v=3"></script>
 <script>
-  function goBack() {
-    // Change this URL to your actual tools suite link
-    window.location.href = "https://azwqxr.github.io/tools/BLsuite";
+Hideout.page({
+  title: "Sound ID Decoder",
+  width: 440,
+  status: "roblox sound id decoder",
+  onready() {
+    const input = document.getElementById("inputText");
+    function decode() {
+      const id = input.value.trim();
+      if (!id) return;
+      window.open(`https://create.roblox.com/store/asset/${encodeURIComponent(id)}/decoded-by-azwqxr?assetType=Audio&externalSource=www`, "_blank", "noopener");
+    }
+    document.getElementById("decode").onclick = decode;
+    document.getElementById("back").onclick = () => { location.href = "../BLsuite.html"; };
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") decode(); });
+    input.focus();
   }
-
-  function decode() {
-    const text = document.getElementById("inputText").value;
-
-    // Store in variable (can be used however you want)
-    const decodedValue = text;
-
-    // Example: pass it as a query parameter to another page
-    const url = `https://create.roblox.com/store/asset/${encodeURIComponent(decodedValue)}/decoded-by-azwqxr?assetType=Audio&externalSource=www`;
-
-    // Open in new tab
-    window.open(url, '_blank');
-  }
+});
 </script>
-
 </body>
 </html>
