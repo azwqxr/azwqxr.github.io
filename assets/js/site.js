@@ -96,6 +96,31 @@
     return height + 2;
   }
 
+  /* WinBox with the full set of options; if this build of WinBox rejects them, retry with the bare minimum */
+  function openWinBox(base, frame, closable) {
+    const before = new Set(document.querySelectorAll(".winbox"));
+    try {
+      return new WinBox({
+        ...base,
+        class: ["hd", "no-header"].concat(closable ? [] : ["no-close"]),
+        minwidth: 240, minheight: 120,
+        top: 0, left: 0, right: 0, bottom: TASKBAR,
+        border: 0,
+        background: "transparent",
+        mount: frame,
+      });
+    } catch (err) {
+      console.warn("WinBox rejected the full options, retrying with minimal ones:", err);
+      document.querySelectorAll(".winbox").forEach((n) => { if (!before.has(n)) n.remove(); });
+      const wb = new WinBox(base);
+      const root = wb.dom || wb.window;
+      if (root && root.classList) root.classList.add("hd", "no-header");
+      const body = wb.body || (root && root.querySelector(".wb-body"));
+      if (body) { body.textContent = ""; body.append(frame); }
+      return wb;
+    }
+  }
+
   let popupCount = 0;
 
   function createWindow(o) {
@@ -114,15 +139,9 @@
 
     if (typeof window.WinBox !== "function") return fallback(rec, o, f, closable, x, y);
 
-    const wb = new WinBox({
+    const wb = openWinBox({
       title: o.title,
-      class: ["hd", "no-header"].concat(closable ? [] : ["no-close"]),
       x, y, width: w, height: hgt,
-      minwidth: 240, minheight: 120,
-      top: 0, left: 0, right: 0, bottom: TASKBAR,
-      border: 0,
-      background: "transparent",
-      mount: f.el,
       onfocus: () => mark(rec),
       onclose: () => {
         if (!closable) return true;          // truthy = cancel the close
@@ -130,9 +149,11 @@
         o.onclose && o.onclose(rec);
         return false;
       },
-    });
-    if (!wb.body.contains(f.el)) { wb.body.textContent = ""; wb.body.append(f.el); }
+    }, f.el, closable);
     rec.wb = wb;
+    // the window's root element, found from our own frame so it doesn't depend on WinBox internals
+    const dom = f.el.closest(".winbox") || wb.dom || wb.window;
+    rec.dom = dom;
 
     /* title bar: drag, double-click to maximize, 7.css buttons */
     f.bar.addEventListener("pointerdown", (e) => {
@@ -141,7 +162,7 @@
       f.bar.setPointerCapture(e.pointerId);
       document.body.classList.add("hd-dragging");
       const move = (ev) => {
-        const wpx = wb.dom.offsetWidth;
+        const wpx = rec.dom.offsetWidth;
         wb.move(
           clamp(ox + ev.clientX - sx, 120 - wpx, innerWidth - 120),
           clamp(oy + ev.clientY - sy, 0, innerHeight - TASKBAR - 30));
@@ -159,7 +180,7 @@
     f.bar.addEventListener("dblclick", (e) => { if (!e.target.closest("button")) toggleMax(rec); });
     f.bMax.addEventListener("click", () => toggleMax(rec));
     f.bClose.addEventListener("click", () => wb.close());
-    wb.dom.addEventListener("pointerdown", () => mark(rec), true);
+    if (rec.dom) rec.dom.addEventListener("pointerdown", () => mark(rec), true);
 
     wins.push(rec);
     mark(rec);
@@ -276,7 +297,8 @@
       return { rec, tiles };
     } catch (err) {
       console.error("Hideout failed to start:", err);
-      window.__hdError = String((err && err.message) || err);
+      const where = ((err && err.stack) || "").split("\n").slice(1, 3).map((l) => l.trim().replace(/^at /, "")).join(" <- ");
+      window.__hdError = String((err && err.message) || err) + (where ? " @ " + where : "");
       if (src && !src.childNodes.length) src.append(...nodes); // put the content back
       window.__hdReveal && window.__hdReveal();
       return null;
@@ -310,9 +332,10 @@
   addEventListener("resize", () => wins.forEach((r) => {
     const wb = r.wb;
     if (!wb || wb.max) return;
-    const wpx = Math.min(wb.dom.offsetWidth, innerWidth - 12);
-    const hpx = Math.min(wb.dom.offsetHeight, innerHeight - TASKBAR - 12);
-    if (wpx !== wb.dom.offsetWidth || hpx !== wb.dom.offsetHeight) wb.resize(wpx, hpx);
+    if (!r.dom) return;
+    const wpx = Math.min(r.dom.offsetWidth, innerWidth - 12);
+    const hpx = Math.min(r.dom.offsetHeight, innerHeight - TASKBAR - 12);
+    if (wpx !== r.dom.offsetWidth || hpx !== r.dom.offsetHeight) wb.resize(wpx, hpx);
     wb.move(clamp(wb.x, 6, Math.max(6, innerWidth - wpx - 6)), clamp(wb.y, 0, Math.max(0, innerHeight - TASKBAR - hpx)));
   }));
 
