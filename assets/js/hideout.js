@@ -8,7 +8,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "hideout.js v4";
+  const VERSION = "hideout.js v5";
   window.__hdVersion = VERSION;
 
   const TASKBAR = 0; // no taskbar: windows may use the whole viewport
@@ -229,7 +229,7 @@
     return h("div", { class: "hd-popup" },
       h("div", { html: item.html || "" }),
       item.actions && item.actions.length > 0 && h("div", { class: "hd-actions" },
-        item.actions.map((a) => h("button", { type: "button", class: a.primary ? "default" : "", onclick: () => go(a) }, a.label))));
+        item.actions.map((a) => h("button", { type: "button", class: a.primary ? "default" : "", disabled: !!a.disabled, onclick: () => go(a) }, a.label))));
   }
 
   function openItem(item) {
